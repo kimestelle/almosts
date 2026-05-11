@@ -1,22 +1,93 @@
 @import "tailwindcss";
 
+/* * {
+  box-sizing: border-box;
+  border: 1px solid red;
+} */
+
+@property --card-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --card-scale {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: false;
+}
+
+@property --bg-from {
+  syntax: "<color>";
+  initial-value: #efe8dc;
+  inherits: false;
+}
+
+@property --bg-to {
+  syntax: "<color>";
+  initial-value: #e7e7e7;
+  inherits: false;
+}
+
+.hero-bg {
+  background-image: linear-gradient(to bottom, var(--bg-from), var(--bg-to));
+  transition:
+    --bg-from 700ms cubic-bezier(0.4, 0, 0.2, 1),
+    --bg-to 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes bubble-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dialogue-bubble {
+  animation: bubble-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.carousel-card {
+  transform: translate(-50%, -50%) rotate(var(--card-angle))
+    translateY(-60svh) rotate(calc(-1 * var(--card-angle)))
+    scale(var(--card-scale));
+  transition:
+    --card-angle 500ms cubic-bezier(0.4, 0, 0.2, 1),
+    --card-scale 500ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #2A2A2A;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+h1 {
+  font-family: 'Bonbon', cursive;
+  font-size: 3rem;
+  font-weight: 400;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+h2 {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+h3 {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+p {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 body {
